@@ -13,3 +13,7 @@ description: Check a proposed batch of file renames for collisions, path escapes
 ## Validation case
 
 Synthetic dry run: alpha.jpg and beta.jpg both map to cover.jpg, and Cover.JPG belongs to an unrelated file on a case-insensitive destination. Block both source rows, preserve the existing file, and do not move anything. In a separate swap from A.txt to B.txt and B.txt to A.txt, flag a cycle requiring temporary names; a direct rename sequence is not ready.
+
+## Verify actual paths before batch rename
+
+For each proposed pair, check both source and destination against the canonical approved root. Inspect each existing path component for symlinks and platform equivalents such as Windows junctions or other reparse points, not just the leaf. For a missing target, resolve its nearest existing parent first. If containment or path type cannot be verified, stop and report the pair. Recheck immediately before an approved rename and verify the exact source-to-destination mapping afterward, not just file counts.
