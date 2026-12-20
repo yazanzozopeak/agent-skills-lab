@@ -1,0 +1,15 @@
+---
+name: verify-canonical-redirect
+description: Verify redirect and canonical signals for an intended public URL migration or duplicate page. Use for read-only after-change checks; not for requesting indexing or changing production.
+---
+
+# Verify a canonical and redirect
+
+1. Write down the old URL, expected final URL, and intended indexing policy before testing. Sample explicit variants only: scheme, approved host alias, slash, and an example query if its handling matters.
+2. Follow a read-only GET from each test URL. Record redirects in order, final status, effective URL, and whether required query parameters survived. Do not treat a homepage redirect as success for a specific page. Stop if the path loops or leaves the expected sites.
+3. On the final HTML inspect the canonical and indexability directives. Resolve a relative canonical against the document base. Compare HTML canonical, any HTTP canonical header, and intended target. Evaluate page-specific robots and HTTP X-Robots-Tag separately; a canonical is not a redirect or a guarantee of indexing.
+4. If the results disagree, separate what the server returned from the browser view or a search engine's reported choice. Only use search-console records when authorized. Don't request indexing or add a new redirect as part of this verification.
+5. Report rows as source → observed result → intended result, with checked time and the first actionable mismatch. Cache differences and old search-engine records are evidence to investigate, not proof of a completed migration.
+
+## Worked case
+The old /guide redirects to /docs/guide, but the final HTML canonical points to /docs/. Record a successful routing hop and a canonical mismatch; don't call the migration complete. Check the matching internal links and sitemap only if they are in scope.
