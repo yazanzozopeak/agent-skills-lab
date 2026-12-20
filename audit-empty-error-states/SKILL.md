@@ -19,3 +19,7 @@ description: Audit no-data, no-match, partial-data, and failed-request states. U
 | One known row is hidden by a filter | No matches and visible filter; clearing the relevant filter restores the row without discarding unrelated input. |
 | Read fails once, then succeeds on retry | Shows an error, not no matches; retains query and filters; retry restores the matching row. |
 | One panel loads and a second fails | Keeps successful content, identifies the failed panel, and scopes retry to that panel. |
+
+## Ambiguous write outcome
+
+If a write times out, do not assume it failed. Check the current state or an authorized read-only receipt before considering a retry. If the outcome is still unknown and there is no isolated fixture with resettable synthetic data and no external side effects, stop and report the uncertainty; do not replay a real write.
