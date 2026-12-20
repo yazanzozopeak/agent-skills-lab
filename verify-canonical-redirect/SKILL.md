@@ -13,3 +13,7 @@ description: Verify redirect and canonical signals for an intended public URL mi
 
 ## Worked case
 The old /guide redirects to /docs/guide, but the final HTML canonical points to /docs/. Record a successful routing hop and a canonical mismatch; don't call the migration complete. Check the matching internal links and sitemap only if they are in scope.
+
+## Follow only approved redirect destinations
+
+Before any redirect probe, require a public HTTP(S) entry URL within the authorized scope. Use anonymous, credential-free requests and disable automatic redirects. At each 3xx, resolve Location relative to the current URL, then check its scheme, exact origin (including the port), and scope against the approved destinations before issuing a request. Record a blocked hop without fetching it. Do not include sensitive query strings in the report. Stop on a loop, missing Location, or a documented hop limit.
