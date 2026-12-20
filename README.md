@@ -1,3 +1,5 @@
+[النسخة العربية](README.ar.md)
+
 # Agent Skills Lab
 
 Reusable procedures with a specific trigger, an evidence checklist, and examples or scenarios.
