@@ -13,3 +13,7 @@ description: Check that important spreadsheet formulas still calculate correctly
 ## Synthetic check
 
 Rows 2 and 3 have 5 and 7; SUM(B2:B3) returns 12. Append a value of 4 at B4; if the range still stops at B3, report 12 versus expected 16. In a separate average, confirm a true blank is excluded but a numeric zero is included. When only a cached total is available, mark recalculation untested.
+
+## Make workbook inspection side-effect-free
+
+Start with a read-only static inspection that does not execute formulas, macros, or external connections. Before opening even a working copy in a spreadsheet app, ensure macros, external link updates, and data-connection refresh are disabled. Use an isolated offline copy with synthetic data for any required recalculation. If these conditions cannot be verified, do not open or recalculate; report the difference between cached values and what remains unverified.
