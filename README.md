@@ -40,6 +40,12 @@ Open the relevant `SKILL.md` below. Read its trigger before using it and follow 
 
 The indexed files passed a SKILL.md structure check in the reviewed snapshot. That check does not certify an agent's behavior on live workloads. Start with the included examples and record actual outcomes.
 
+## Related ZoZoPeak projects | مشاريع ZoZoPeak المرتبطة
+
+- [Reverse Skill Compiler — learn from merged PRs](https://github.com/yazanzozopeak/reverse-skill-compiler)
+- [Landing Page Agent Kit — dedicated workflow](https://github.com/yazanzozopeak/landing-page-agent-kit)
+- [Public project directory | دليل جميع المشاريع العامة](https://github.com/yazanzozopeak/zozopeak-tools-showcase/blob/main/PROJECTS.md)
+
 ## Licensing
 
 Publication and open-source licensing are separate. No open-source license has been added to this repository.
